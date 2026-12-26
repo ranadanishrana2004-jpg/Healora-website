@@ -12,7 +12,7 @@ const descriptions = {
   "blockchain-and-web3": "Explore blockchain and Web3 development with HealOra, from decentralised applications to shared records. Start with a clear use case and technical scope.",
   "quantum-computing": "Quantum computing research and simulation with HealOra. Explore algorithms, compare approaches and document assumptions through a focused technical project.",
   "vr-ar-solutions": "VR and AR development for training, demonstrations and product exploration. HealOra scopes immersive experiences around your users and target devices.",
-  "cybersecurity": "Application security assessments with HealOra. Define an authorised scope, understand exposure and prioritise a practical remediation plan for your systems.",
+  "cybersecurity": "Security health checks, penetration tests and AI safety checks for small UK businesses. Plain-English reports with the most urgent fixes first. From £950.",
   "bioinformatics-genomics": "Bioinformatics and genomics analysis with HealOra. Develop reproducible biological data workflows around your research question and data quality needs.",
   "ai-drug-discovery": "AI drug discovery research support from HealOra. Scope computational analysis and AI-assisted workflows for early research and further validation.",
 };
@@ -37,23 +37,23 @@ for (const url of urls) {
     ["property", "og:image", `${origin}/assets/social-preview.jpg`],
     ["property", "og:image:width", "1200"], ["property", "og:image:height", "630"],
     ["property", "og:image:type", "image/jpeg"],
-    ["property", "og:image:alt", "HealOra — AI, software development and advanced research in Bolton, UK"],
+    ["property", "og:image:alt", "HealOra: cyber security for small UK businesses"],
     ["name", "twitter:card", "summary_large_image"], ["name", "twitter:title", title],
     ["name", "twitter:description", description], ["name", "twitter:image", `${origin}/assets/social-preview.jpg`],
-    ["name", "twitter:image:alt", "HealOra — AI, software development and advanced research in Bolton, UK"],
+    ["name", "twitter:image:alt", "HealOra: cyber security for small UK businesses"],
   ].map(([attribute, name, content]) => `<meta ${attribute}="${name}" content="${escape(content)}">`).join("");
   html = html.replace("</head>", `${social}</head>`);
   const oldGraph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])["@graph"];
   const organization = {
-    "@type": "Organization", "@id": `${origin}/#organization`, name: "HealOra", url: `${origin}/`,
-    email: "healora98@gmail.com", telephone: "+447445750757",
-    description: "Software development, AI solutions and advanced research services from Bolton, Greater Manchester.",
-    location: { "@type": "Place", name: "Bolton, Greater Manchester, United Kingdom" },
+    "@type": "Organization", "@id": `${origin}/#organization`, name: "HealOra", legalName: "Healora Ltd", url: `${origin}/`,
+    identifier: { "@type": "PropertyValue", propertyID: "Companies House company number", value: "16291991" }, telephone: "+447445750757",
+    description: "Cyber security checks and penetration testing for small UK businesses, plus AI, software and research services, from Bolton, Greater Manchester.",
+    address: { "@type": "PostalAddress", streetAddress: "27 Russell Street", addressLocality: "Bolton", postalCode: "BL1 4BE", addressCountry: "GB" },
     sameAs: ["https://www.linkedin.com/company/healoratech/"],
   };
   const website = {
     "@type": "WebSite", "@id": `${origin}/#website`, url: `${origin}/`, name: "HealOra",
-    alternateName: "HealOra Technology & Research", inLanguage: "en-GB", publisher: { "@id": organization["@id"] },
+    inLanguage: "en-GB", publisher: { "@id": organization["@id"] },
   };
   const breadcrumb = oldGraph.find((item) => item["@type"] === "BreadcrumbList");
   if (breadcrumb) breadcrumb["@id"] = `${url.href}#breadcrumb`;

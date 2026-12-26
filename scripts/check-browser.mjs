@@ -75,13 +75,14 @@ try {
     await command("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
     for (const path of paths) {
       await navigate(path);
+      // Load below-the-fold lazy images too, so a missing file is caught and a deferred one is not.
+      await evaluate(`Promise.all([...document.images].map(i => { i.loading = 'eager'; return i.complete || new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 5000); }); })).then(() => true)`);
       const result = await evaluate(`({ overflow: document.documentElement.scrollWidth > innerWidth, h1: document.querySelectorAll('h1').length, brokenImages: [...document.images].some(i => !i.complete || !i.naturalWidth) })`);
       assert(!result.overflow, `${width}px ${path}: horizontal overflow`);
       assert.equal(result.h1, 1);
       assert(!result.brokenImages, `${width}px ${path}: broken image`);
       if (path === "/") {
-        const image = await evaluate(`document.querySelector('.hero-art').currentSrc`);
-        assert(image.includes(".webp"), "Responsive image was not selected");
+        assert(await evaluate(`!!document.querySelector('.report') && !!document.querySelector('#pricing')`), "Homepage hero or pricing missing");
         const screenshot = await command("Page.captureScreenshot", { format: "png" });
         await writeFile(resolve(`.seo-qa/home-${width}.png`), Buffer.from(screenshot.data, "base64"));
       }
@@ -106,7 +107,7 @@ try {
   const { outerHTML } = await command("DOM.getOuterHTML", { nodeId: document.root.nodeId });
   assert(outerHTML.includes("What is included in a website development project?"));
   assert.deepEqual(errors, [], "Browser runtime/network errors");
-  console.log(`Browser checks passed: ${paths.length} pages at 390px and 1440px; responsive images, menu/Escape, FAQ, enquiry preselection/validation and content without JavaScript. No form submitted.`);
+  console.log(`Browser checks passed: ${paths.length} pages at 390px and 1440px; homepage sections, menu/Escape, FAQ, enquiry preselection/validation and content without JavaScript. No form submitted.`);
 } finally {
   await send("Browser.close").catch(() => {});
   socket.close();

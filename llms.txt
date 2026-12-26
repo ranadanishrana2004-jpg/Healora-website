@@ -1,10 +1,11 @@
 # HealOra
 
-HealOra is a software and AI studio based in Bolton, Greater Manchester, UK. We design and build websites, business applications and AI systems — scoped in writing, built by senior engineers, and handed over with documentation.
+HealOra is the trading name of Healora Ltd, based in Bolton, Greater Manchester, UK. Our main service is cyber security for small UK businesses: health checks (from £950), penetration tests (from £2,450) and AI safety checks (from £1,950). We also build AI tools, websites and apps, and take on research projects.
+
+Healora Ltd is registered in England and Wales. Company number 16291991. Registered office: 27 Russell Street, Bolton, England, BL1 4BE.
 
 ## Contact
 - Website: https://www.healora.org/
-- Email: healora98@gmail.com
 - Phone: +44 7445 750757
 - LinkedIn: https://www.linkedin.com/company/healoratech/
 - Location: Bolton, Greater Manchester, United Kingdom
