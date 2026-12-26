@@ -51,7 +51,7 @@ if(form){
       })
       .catch(function(){
         status.className='form-status err';
-        status.innerHTML='<strong>Sorry — we couldn’t send that just now.</strong> Your message is still in the form. Please send it directly instead: <a href="'+esc(waLink(body))+'" target="_blank" rel="noopener">WhatsApp us</a> or <a href="tel:+'+WA+'">call +44 7445 750757</a>.';
+        status.innerHTML='<strong>Sorry — we couldn’t send that just now.</strong> Your message is still in the form. Please send it directly instead: <a href="'+esc(waLink(body))+'" target="_blank" rel="noopener">WhatsApp us</a> or <a href="tel:+'+WA+'">call +44 7445 750757</a>, or email <a href="mailto:'+INBOX+'">'+INBOX+'</a>.';
       })
       .finally(function(){btn.disabled=false;btn.innerHTML=label;});
   });
@@ -167,7 +167,7 @@ if(est){
     thanks.textContent='Sending your details to HealOra…';
     if(H)H.sendEnquiry({name:nameEl.value.trim(),email:em,project_type:TYPEL[val('type')],size:SIZEL[val('size')],timeline:TIMEL[val('time')],rough_indication:r,message:msg.value.trim(),page:location.href,_subject:subj,_replyto:em,_template:'table'})
       .then(function(){thanks.textContent='Thanks '+nameEl.value.trim()+' — we’ve received your details and will reply by email with a proper written scope, usually within one working day. Want to talk sooner? Message us on WhatsApp.';})
-      .catch(function(){thanks.textContent='Thanks '+nameEl.value.trim()+'! We couldn’t send your details automatically just now — please tap WhatsApp below and your brief will be pre-filled, or call us.';});
+      .catch(function(){thanks.textContent='Thanks '+nameEl.value.trim()+'! We couldn’t send your details automatically just now — please tap WhatsApp below and your brief will be pre-filled, or email or call us.';});
     form.hidden=true;done.hidden=false;
     done.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
   });

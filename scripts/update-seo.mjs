@@ -46,7 +46,7 @@ for (const url of urls) {
   const oldGraph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])["@graph"];
   const organization = {
     "@type": "Organization", "@id": `${origin}/#organization`, name: "HealOra", legalName: "Healora Ltd", url: `${origin}/`,
-    identifier: { "@type": "PropertyValue", propertyID: "Companies House company number", value: "16291991" }, telephone: "+447445750757",
+    identifier: { "@type": "PropertyValue", propertyID: "Companies House company number", value: "16291991" }, email: "healora98@gmail.com", telephone: "+447445750757",
     description: "Cyber security checks and penetration testing for small UK businesses, plus AI, software and research services, from Bolton, Greater Manchester.",
     address: { "@type": "PostalAddress", streetAddress: "27 Russell Street", addressLocality: "Bolton", postalCode: "BL1 4BE", addressCountry: "GB" },
     sameAs: ["https://www.linkedin.com/company/healoratech/"],
