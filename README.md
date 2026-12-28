@@ -31,6 +31,12 @@ The canonical site is https://www.healora.org. Deployment does not require DNS o
 
 The contact form and Websites & apps page estimator send enquiries to `healora98@gmail.com` through FormSubmit (`https://formsubmit.co/ajax/healora98@gmail.com`). FormSubmit needs a one-time activation: after the first submission it emails an activation link to that inbox, which must be clicked before enquiries are delivered. If sending fails, the page offers pre-filled WhatsApp (`wa.me/447445750757`) and phone fallbacks. That address is also the public contact email, at the owner's request (December 2026). healora.org had no mailbox (no MX record) at that date. Every page also shows floating WhatsApp and call buttons (injected by `site.js`).
 
+## Payment page
+
+`/pay/` has three buttons ($300, $200, $100) that link to Mollie payment links. It is `noindex`, and is not in the menu or the sitemap. No card details touch this site.
+
+To set or change a link, edit `payment-links.json`, paste the Mollie address between the quotes, and commit to `main`. For example: `"300": "https://paymentlink.mollie.com/..."`. The build stops if a link is not an https address on mollie.com, or if two amounts share one link. An empty link shows an inactive button. The "Pay for your audit" button on the cybersecurity page appears once the $300 link is set. After setting a link, open it and check that the amount and currency are right: the build cannot see them.
+
 ## Rollback
 
 The production deployment before this change was `896stnzCvS9gy5MBAUxP7zYfGXvX` (Git commit `7eddb4f90a9cdf03722eca1df5f66b6f4cad9eef`). Use Vercel's rollback to that ready deployment if needed, then revert the static-deployment configuration commit in Git before another production push.

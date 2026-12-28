@@ -78,6 +78,16 @@ for (const path of ["/404.html", "/404/index.html"]) {
   assert(!urls.includes(`${origin}/404/`));
   pages.set(path, html);
 }
+// The payment page is reached by a texted link or the cybersecurity page, not search or the menu.
+const pay = await read("/pay/index.html");
+assert(oneMeta(pay, "robots").includes("noindex"), "/pay/ must stay noindex");
+assert(!urls.includes(`${origin}/pay/`), "/pay/ must stay out of the sitemap");
+assert.equal((pay.match(/>Pay \$(?:300|200|100)(?: →|: not open yet)</g) ?? []).length, 3, "/pay/ needs three payment buttons");
+assert(!/<form\b|<input\b/.test(pay), "/pay/ must never collect card details");
+for (const [path, html] of [...pages, ["/pay/", pay]]) {
+  for (const nav of html.matchAll(/<nav\b[\s\S]*?<\/nav>/g)) assert(!nav[0].includes('href="/pay/"'), `${path}: /pay/ must stay out of the menu`);
+}
+pages.set("/pay/", pay);
 let links = 0;
 for (const [path, html] of pages) {
   for (const match of html.matchAll(/<(?:a|img|script|link|source)\b[^>]*>/g)) {
@@ -124,4 +134,4 @@ const css = await read("/style.css");
 for (const match of css.matchAll(/url\(['"]?(\/[^)'"\s]+)['"]?\)/g)) await stat(resolve(root, `.${match[1]}`));
 assert((await stat(resolve(root, "assets/discovery-1536.webp"))).size < 200_000);
 assert((await stat(resolve(root, "assets/discovery-768.webp"))).size < 80_000);
-console.log(`SEO checks passed: ${urls.length} indexable pages, 2 noindex error pages, ${links} internal links/assets, complete crawl paths, metadata and schema.`);
+console.log(`SEO checks passed: ${urls.length} indexable pages, 2 noindex error pages, noindex pay page, ${links} internal links/assets, complete crawl paths, metadata and schema.`);
