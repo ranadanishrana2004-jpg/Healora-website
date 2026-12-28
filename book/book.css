@@ -1,0 +1,29 @@
+/* Team booking page only. Colours and buttons come from style.css. */
+.book-page [hidden]{display:none!important}
+.book-page .contact-dock{display:none}
+.book-page h1{font-size:clamp(2rem,4vw,2.9rem)}
+.book-page h2{font-size:1.5rem;margin:0}
+.book-page label{margin:0}
+.book-page label span{font-weight:400;color:var(--muted)}
+.book-page input,.book-page select{min-height:52px;padding:12px 15px}
+.book-page option,.book-page optgroup{background:var(--bg2);color:var(--ink)}
+.book-page button:disabled{opacity:.6;cursor:progress;transform:none}
+.book-unlock{max-width:440px;margin:0 auto}
+.book-unlock .btn{margin-top:18px}
+.book-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:start}
+.book-form{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.book-form .full{grid-column:1/-1}
+.book-form .btn{width:100%;justify-content:center}
+.book-when,.book-message{margin:0;padding:14px 16px;border:1px solid var(--line2);border-radius:12px;color:var(--ink);overflow-wrap:anywhere}
+.book-message{border-color:var(--lime)}
+.book-message.bad,#unlock-message{border-color:#e0655f}
+#unlock-message{margin-top:18px}
+.book-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.book-list{list-style:none;margin:0 0 24px;padding:0}
+.book-list li{padding:20px 0;border-top:1px solid var(--line2)}
+.book-list strong{display:block}
+.book-list p{margin:2px 0;overflow-wrap:anywhere}
+.book-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn.book-danger{background:#a32018;border-color:#a32018;color:#fff}
+@media(max-width:860px){.book-grid{grid-template-columns:minmax(0,1fr);gap:48px}}
+@media(max-width:420px){.book-form{grid-template-columns:minmax(0,1fr)}}

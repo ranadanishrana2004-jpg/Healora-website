@@ -37,6 +37,14 @@ The contact form and Websites & apps page estimator send enquiries to `healora98
 
 To set or change a link, edit `payment-links.json`, paste the Mollie address between the quotes, and commit to `main`. For example: `"300": "https://paymentlink.mollie.com/..."`. The build stops if a link is not an https address on mollie.com, or if two amounts share one link. An empty link shows an inactive button. The "Pay for your audit" button on the cybersecurity page appears once the $300 link is set. After setting a link, open it and check that the amount and currency are right: the build cannot see them.
 
+## Team booking page
+
+`/book/` is for the HealOra team, not for clients. After a phone call, enter the client's details, the agreed time and the client's time zone. The client is emailed a 45-minute Google Meet link from `healora98@gmail.com`, and the meeting goes in that account's calendar. The page is `noindex` and nothing links to it.
+
+The page sends requests to a Google Apps Script web app called "HealOra meeting booker", owned by `healora98@gmail.com`. Its source is in `apps-script/`, which is not published. Changing those files here does nothing until they are pasted into the Apps Script editor and deployed: Deploy > Manage deployments > edit > New version. Edit the existing deployment, because a new one has a different address.
+
+Every request needs the team PIN. To set or change it, open the Apps Script project, then Project Settings > Script Properties, and set `TEAM_PIN` to at least 8 characters. Never put the PIN in this repository. Ten wrong PINs block the page for everyone for 15 minutes; deleting the `WRONG_PINS` property ends the block early.
+
 ## Rollback
 
 The production deployment before this change was `896stnzCvS9gy5MBAUxP7zYfGXvX` (Git commit `7eddb4f90a9cdf03722eca1df5f66b6f4cad9eef`). Use Vercel's rollback to that ready deployment if needed, then revert the static-deployment configuration commit in Git before another production push.

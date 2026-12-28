@@ -88,6 +88,12 @@ for (const [path, html] of [...pages, ["/pay/", pay]]) {
   for (const nav of html.matchAll(/<nav\b[\s\S]*?<\/nav>/g)) assert(!nav[0].includes('href="/pay/"'), `${path}: /pay/ must stay out of the menu`);
 }
 pages.set("/pay/", pay);
+// The team booking page is private: PIN protected, and never linked or indexed.
+const book = await read("/book/index.html");
+assert(oneMeta(book, "robots").includes("noindex"), "/book/ must stay noindex");
+assert(!urls.includes(`${origin}/book/`), "/book/ must stay out of the sitemap");
+for (const [path, html] of pages) assert(!html.includes('href="/book/"'), `${path}: must not link to /book/`);
+pages.set("/book/", book);
 let links = 0;
 for (const [path, html] of pages) {
   for (const match of html.matchAll(/<(?:a|img|script|link|source)\b[^>]*>/g)) {
@@ -134,4 +140,4 @@ const css = await read("/style.css");
 for (const match of css.matchAll(/url\(['"]?(\/[^)'"\s]+)['"]?\)/g)) await stat(resolve(root, `.${match[1]}`));
 assert((await stat(resolve(root, "assets/discovery-1536.webp"))).size < 200_000);
 assert((await stat(resolve(root, "assets/discovery-768.webp"))).size < 80_000);
-console.log(`SEO checks passed: ${urls.length} indexable pages, 2 noindex error pages, noindex pay page, ${links} internal links/assets, complete crawl paths, metadata and schema.`);
+console.log(`SEO checks passed: ${urls.length} indexable pages, 2 noindex error pages, noindex pay and team booking pages, ${links} internal links/assets, complete crawl paths, metadata and schema.`);
